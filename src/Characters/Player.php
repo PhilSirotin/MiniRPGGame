@@ -29,6 +29,11 @@ class Player
     self::$count++;
   }
 
+  public function startTurn(): self
+  {
+    return $this -> restoreFlawa(2);
+  }
+
 //Attack
   public function checkTeam(Player $target) : bool
   {
@@ -53,9 +58,11 @@ class Player
 
     if($cubeD6_1 == $cubeD6_2){
       $damagePoints = new CubeD20() -> cubeD20R();
+      $this -> restoreFlawa(1);
     } elseif ($cubeD6_1 > $cubeD6_2){
       $cubeD20 = new CubeD20();
       $damagePoints = max(0, $cubeD20 -> cubeD20R() - $cubeD6_2);
+      $this -> restoreFlawa(0.5);
     } else {
       echo 'Miss' . '<br />';
       return $this;
@@ -85,6 +92,7 @@ class Player
     if ($cubeD10 >= $this -> maxScore) {
       $defenseD6 = new CubeD6() -> cubeD6R();
       $damagePoints = max(0, $damagePoints - $defenseD6);
+      $this -> restoreFlawa(1);
     } else {
       echo 'Защита не удалась!';
     }
