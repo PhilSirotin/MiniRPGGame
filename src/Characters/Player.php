@@ -132,6 +132,16 @@ class Player
     return true;
   }
 
+  public function restoreFlawa($points): self
+  {
+    $this -> flawa = min(
+    self::MAX_FLAWA,
+    $this -> flawa + max(0, $points)
+    );
+
+    return $this;
+  }
+
   //Live or dead
   public function isAlive(): string
   {
@@ -172,5 +182,10 @@ class Player
   public function getMaxHealth(): int
   {
     return $this -> maxHealth;
+  }
+
+  public function getFlawa(): float
+  {
+    return $this -> flawa;
   }
 }
