@@ -39,4 +39,18 @@ class Game extends Player
       $firstTeam = $teamRed;
     }
   }
+
+  public function start(array $players, $firstTeam)
+  {
+    foreach($players as $player){
+      if($player -> getTeam() === $firstTeam){
+        $this -> currentPlayer = $player;
+        $this -> currentPlayer -> startTurn();
+
+        return $this -> currentPlayer;
+      }
+    }
+
+    throw new \RuntimeException('Игрок первой команды не найден');
+  }
 }
