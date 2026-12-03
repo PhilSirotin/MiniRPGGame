@@ -13,4 +13,17 @@ class Game extends Player
       throw new \InvalidArgumentException('Игроков нет');
     }
   }
+  public function checkTeamCount(array $players): void{
+    $team = [];
+
+    foreach($players as $player){
+      $team = $player -> getTeam();
+    }
+
+    $team = array_values(array_unique($team));
+
+    if (count($team) < 2) {
+      throw new \InvalidArgumentException('Нужны 2 команды игроков');
+    }
+  }
 }
