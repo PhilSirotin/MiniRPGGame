@@ -5,8 +5,11 @@ namespace App;
 use App\Characters\Player;
 use App\Cube\CubeD4;
 
-class Game extends Player
+class Game
 {
+
+  private ?Player $currentPlayer = null;
+
   public function checkPlayerCount(array $players): void
   {
     if (count($players) == 0){
@@ -18,7 +21,7 @@ class Game extends Player
     $team = [];
 
     foreach($players as $player){
-      $team = $player -> getTeam();
+      $team[] = $player -> getTeam();
     }
 
     $team = array_values(array_unique($team));
@@ -28,7 +31,7 @@ class Game extends Player
     }
   }
 
-  public function rollCube(): void
+  public function rollCube(): string
   {
     do {
       $teamBlue = new CubeD4() -> cubeD4R();
@@ -36,13 +39,13 @@ class Game extends Player
     } while ($teamBlue === $teamRed);
 
     if ($teamBlue > $teamRed){
-      $firstTeam = $teamBlue;
+      return 'Blue';
     } else {
-      $firstTeam = $teamRed;
+      return 'Red';
     }
   }
 
-  public function start(array $players, $firstTeam)
+  public function start(array $players, $firstTeam): Player
   {
     foreach($players as $player){
       if($player -> getTeam() === $firstTeam){
