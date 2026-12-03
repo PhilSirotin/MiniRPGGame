@@ -26,4 +26,17 @@ class Game extends Player
       throw new \InvalidArgumentException('Нужны 2 команды игроков');
     }
   }
+  public function rollCube(): void
+  {
+    do {
+      $teamBlue = new CubeD4() -> cubeD4R();
+      $teamRed = new CubeD4() -> cubeD4R();
+    } while ($teamBlue === $teamRed);
+
+    if ($teamBlue > $teamRed){
+      $firstTeam = $teamBlue;
+    } else {
+      $firstTeam = $teamRed;
+    }
+  }
 }
