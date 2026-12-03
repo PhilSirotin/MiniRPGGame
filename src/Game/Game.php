@@ -13,6 +13,7 @@ class Game extends Player
       throw new \InvalidArgumentException('Игроков нет');
     }
   }
+
   public function checkTeamCount(array $players): void{
     $team = [];
 
@@ -26,6 +27,7 @@ class Game extends Player
       throw new \InvalidArgumentException('Нужны 2 команды игроков');
     }
   }
+
   public function rollCube(): void
   {
     do {
@@ -52,5 +54,14 @@ class Game extends Player
     }
 
     throw new \RuntimeException('Игрок первой команды не найден');
+  }
+
+  public function getCurrentPlayer(): Player
+  {
+    if ($this -> currentPlayer === null){
+      throw new \RuntimeException('Игра еще не началась');
+    }
+
+    return $this -> currentPlayer;
   }
 }
