@@ -8,6 +8,9 @@ use App\Cube\CubeD4;
 class Game
 {
 
+  private array $players = [];
+  private array $initialTeamSize = [];
+  private string $currentTeam;
   private ?Player $currentPlayer = null;
 
   public function checkPlayerCount(array $players): void
@@ -31,6 +34,19 @@ class Game
     }
   }
 
+  public function checkTeamSize($players): void
+  {
+    foreach($players as $player){
+      $team = $player -> getTeam();
+
+      if(!isset($this -> initialTeamSize[$team])){
+        $this -> initialTeamSize[$team] = 0;
+      }
+
+      $this -> initialTeamSize[$team]++;
+    }
+  }
+
   public function rollCube(): string
   {
     do {
@@ -49,8 +65,11 @@ class Game
   {
     $this -> checkPlayerCount($players);
     $this -> checkTeamCount($players);
+    $this -> checkTeamSize($players);
+    $this -> players = $players;
 
     $firstTeam = $this -> rollCube();
+    $this -> currentTeam = $firstTeam;
 
     foreach($players as $player){
       if($player -> getTeam() === $firstTeam){
