@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Game;
 
 use App\Characters\Player;
 use App\Cube\CubeD4;
@@ -39,14 +39,19 @@ class Game
     } while ($teamBlue === $teamRed);
 
     if ($teamBlue > $teamRed){
-      return 'Blue';
+      return 'blue';
     } else {
-      return 'Red';
+      return 'red';
     }
   }
 
-  public function start(array $players, $firstTeam): Player
+  public function start(array $players): Player
   {
+    $this -> checkPlayerCount($players);
+    $this -> checkTeamCount($players);
+
+    $firstTeam = $this -> rollCube();
+
     foreach($players as $player){
       if($player -> getTeam() === $firstTeam){
         $this -> currentPlayer = $player;

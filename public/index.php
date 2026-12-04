@@ -6,8 +6,11 @@ use App\Characters\Archer;
 use App\Characters\Healer;
 use App\Characters\Knight;
 use App\Characters\Wizard;
+use App\Game\Game;
 
 echo '<h1>Тест RPG-проекта</h1>';
+
+
 
 try {
     $archer = new Archer('Арчер', 5.0, 'red');
@@ -16,6 +19,9 @@ try {
     $wizard = new Wizard('Маг', 5.0, 'blue');
 
     $players = [$archer, $knight, $healer, $wizard];
+
+    $game = new Game();
+    $currentPlayer = $game -> start($players);
 
     echo '<h2>Персонажи</h2>';
     foreach ($players as $player) {
