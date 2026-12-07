@@ -10,7 +10,9 @@ class Game
 
   private array $players = [];
   private array $initialTeamSize = [];
-  private string $currentTeam;
+  private ?string $currentTeam;
+  private int $countTurnPerRound;
+  private int $countTeamTurn;
   private ?Player $currentPlayer = null;
 
   public function checkPlayerCount(array $players): void
@@ -32,6 +34,27 @@ class Game
     if (count($team) < 2) {
       throw new \InvalidArgumentException('Нужны 2 команды игроков');
     }
+  }
+
+  public function checkTeam(): void
+  {
+      if($this -> currentTeam == null){
+          throw new \RuntimeException('Игра еще не началась!');
+      }
+  }
+
+  public function countTurn(): void
+  {
+      $this -> checkTeam();
+
+      $teamSize = $this -> initialTeamSize[$this -> currentTeam];
+      if ($teamSize >= 3){
+          $this -> countTurnPerRound = 2;
+      } else {
+          $this -> countTurnPerRound = 1;
+      }
+
+      $this -> countTeamTurn = 0;
   }
 
   public function checkTeamSize($players): void
