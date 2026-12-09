@@ -165,10 +165,6 @@ class Game
     return null;
   }
 
-  public function endTurn()
-  {
-    $this -> countTeamTurn++;
-  }
   public function getCurrentPlayer(): Player
   {
     if ($this -> currentPlayer === null){
