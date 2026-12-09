@@ -147,7 +147,7 @@ class Game
   public function nextAlivePlayer(array $players)
   {
     foreach($players as $player){
-      if($player -> getTeam() !== $this -> currentPlayer){
+      if($player -> getTeam() !== $this -> currentTeam){
         continue;
       }
 
@@ -163,6 +163,24 @@ class Game
     }
 
     return null;
+  }
+
+  public function endTurn()
+  {
+    $this -> countTeamTurn++;
+
+    if($this -> countTeamTurn < $this -> countTurnPerRound){
+      $nextPlayer = $this -> nextAlivePlayer($this -> players);
+    }
+
+    if ($nextPlayer != null){
+      $this -> currentPlayer = $nextPlayer;
+      $this -> currentPlayer -> startTurn();
+
+      return;
+    }
+  
+    $this -> changeTeam();
   }
 
   public function getCurrentPlayer(): Player
