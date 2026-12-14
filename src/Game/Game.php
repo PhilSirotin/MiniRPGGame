@@ -13,6 +13,7 @@ class Game
   private int $countTurnPerRound = 1; // количество ходов за раунд
   private int $countTeamTurn = 0; // количество ходов команды
   private ?Player $currentPlayer = null; // текущий игрок
+  private array $actedPlayers = []; // массив игроков, которые уже ходили
 
   public function checkPlayerCount(array $players): void
   {
@@ -130,11 +131,18 @@ class Game
     }
 
     return null;
-  }
+  } 
 
   public function endTurn()
   {
-    $this -> countTeamTurn++;
+
+    if($this -> currentPlayer == null){
+      throw new \RuntimeException('Игра еще не началась!');
+    }
+
+    $this -> addActedPlayer();
+
+    $nextPlayer = null;
 
     if($this -> countTeamTurn < $this -> countTurnPerRound){
       $nextPlayer = $this -> nextAlivePlayer($this -> players);
@@ -146,8 +154,17 @@ class Game
 
       return;
     }
-  
+
     $this -> changeTeam();
+  }
+
+  public function addActedPlayer(): void 
+  {
+    if(!in_array($this -> currentPlayer, $this -> actedPlayers, true)){
+      if($this -> currentTeam === $this -> currentPlayer -> getTeam()) {
+        $this -> actedPlayers[] = $this -> currentPlayer;
+      } 
+    }
   }
 
   public function getCurrentPlayer(): Player
