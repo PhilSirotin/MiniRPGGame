@@ -3,6 +3,7 @@ namespace App\Game;
 
 use App\Characters\Player;
 use App\Cube\CubeD4;
+use http\Exception\InvalidArgumentException;
 
 class Game
 {
@@ -123,32 +124,59 @@ class Game
         continue;
       }
 
-      if($player === $this -> currentPlayer) {
+      if(in_array($player, $this -> actedPlayers, true)){
         continue;
       }
-
       return $player;
     }
 
     return null;
-  } 
+  }
 
+      public function changeTeam(array $players): void
+      {
+          $nextTeam = null;
+          foreach($players as $player){
+              if ($player -> getTeam() !== $this -> currentTeam){
+                  $nextTeam = $player -> getTeam();
+                  break;
+              }
+          }
+
+          if(isset($nextTeam)){
+                $this -> currentTeam = $nextTeam;
+          } else {
+              throw new \InvalidArgumentException("Команда не найдена!");
+          }
+
+          $this -> actedPlayers = [];
+          $this -> countTurn();
+          $nextPlayer = $this -> nextAlivePlayer($players);
+
+          if($nextPlayer === null){
+              throw new \RuntimeException("В следующей команде нет живых игроков!");
+          }
+
+          $this -> currentPlayer = $nextPlayer;
+          $this -> currentPlayer -> startTurn();
+
+      }
   public function endTurn()
   {
+    $nextPlayer = null;
 
-    if($this -> currentPlayer == null){
+    if($this -> currentPlayer === null){
       throw new \RuntimeException('Игра еще не началась!');
     }
 
     $this -> addActedPlayer();
-
-    $nextPlayer = null;
+    $this -> countTeamTurn++;
 
     if($this -> countTeamTurn < $this -> countTurnPerRound){
       $nextPlayer = $this -> nextAlivePlayer($this -> players);
     }
 
-    if ($nextPlayer != null){
+    if ($nextPlayer !== null){
       $this -> currentPlayer = $nextPlayer;
       $this -> currentPlayer -> startTurn();
 
