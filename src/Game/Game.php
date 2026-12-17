@@ -183,7 +183,7 @@ class Game
       return;
     }
 
-    $this -> changeTeam();
+    $this -> changeTeam($this -> players);
   }
 
   public function addActedPlayer(): void 
@@ -193,6 +193,21 @@ class Game
         $this -> actedPlayers[] = $this -> currentPlayer;
       } 
     }
+  }
+
+  public function endGame(array $players): bool
+  {
+      $aliveTeams = [];
+
+      foreach($players as $player){
+          if($player -> getHealth() > 0){
+              $aliveTeams[] = $player -> getTeam();
+          }
+      }
+
+      $aliveTeams = array_unique($aliveTeams);
+
+      return count($aliveTeams) <= 1;
   }
 
   public function getCurrentPlayer(): Player
