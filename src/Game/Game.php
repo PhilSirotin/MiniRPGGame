@@ -161,31 +161,33 @@ class Game
           $this -> currentPlayer -> startTurn();
 
       }
-  public function endTurn()
-  {
-    $nextPlayer = null;
+    public function endTurn(): void
+    {
+        if ($this->currentPlayer === null) {
+            throw new \RuntimeException('Игра еще не началась!');
+        }
 
-    if($this -> currentPlayer === null){
-      throw new \RuntimeException('Игра еще не началась!');
+        if ($this->endGame($this->players)) {
+            return;
+        }
+
+        $this->addActedPlayer();
+        $this->countTeamTurn++;
+
+        $nextPlayer = null;
+
+        if ($this->countTeamTurn < $this->countTurnPerRound) {
+            $nextPlayer = $this->nextAlivePlayer($this->players);
+        }
+
+        if ($nextPlayer !== null) {
+            $this->currentPlayer = $nextPlayer;
+            $this->currentPlayer->startTurn();
+            return;
+        }
+
+        $this->changeTeam($this->players);
     }
-
-    $this -> addActedPlayer();
-    $this -> countTeamTurn++;
-
-    if($this -> countTeamTurn < $this -> countTurnPerRound){
-      $nextPlayer = $this -> nextAlivePlayer($this -> players);
-    }
-
-    if ($nextPlayer !== null){
-      $this -> currentPlayer = $nextPlayer;
-      $this -> currentPlayer -> startTurn();
-
-      return;
-    }
-
-    $this -> changeTeam($this -> players);
-  }
-
   public function addActedPlayer(): void 
   {
     if(!in_array($this -> currentPlayer, $this -> actedPlayers, true)){
